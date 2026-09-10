@@ -1,0 +1,288 @@
+/* Анимации игры Тун Сахур */
+
+/* Удар 1 — широкий боковой взмах (bat): рука уходит вперёд-горизонтально */
+.ts-attack-bat .ts-arm {
+  animation: ts-swing-bat 0.36s ease-out;
+}
+@keyframes ts-swing-bat {
+  0%   { transform: rotate(-45deg); }
+  35%  { transform: rotate(40deg);  }
+  100% { transform: rotate(0deg);   }
+}
+.ts-attack-bat .ts-slash-bat {
+  animation: ts-slash-h 0.36s ease-out forwards;
+}
+@keyframes ts-slash-h {
+  0%   { opacity: 0;   transform: scaleX(0.2) translateX(-30px); }
+  35%  { opacity: 0.9; transform: scaleX(1)   translateX(0);     }
+  100% { opacity: 0;   transform: scaleX(1.1) translateX(10px);  }
+}
+
+/* Удар 2 — рубящий сверху (overhead): рука резко идёт сверху вниз */
+.ts-attack-overhead .ts-arm {
+  animation: ts-swing-overhead 0.22s ease-in;
+}
+@keyframes ts-swing-overhead {
+  0%   { transform: rotate(-100deg); }
+  40%  { transform: rotate(20deg);   }
+  100% { transform: rotate(0deg);    }
+}
+.ts-attack-overhead .ts-slash-overhead {
+  animation: ts-slash-v 0.22s ease-in forwards;
+}
+@keyframes ts-slash-v {
+  0%   { opacity: 0;    transform: scaleY(0.2) translateY(-25px); }
+  40%  { opacity: 0.95; transform: scaleY(1)   translateY(0);     }
+  100% { opacity: 0;    transform: scaleY(1.1) translateY(12px);  }
+}
+
+/* ===== Бревно: удары бейсбольной битой ===== */
+/* Удар 1 — боковой размах битой */
+.brv-attack-bat .brv-arm {
+  animation: brv-swing-bat 0.42s ease-out;
+}
+@keyframes brv-swing-bat {
+  0%   { transform: rotate(38deg); }
+  40%  { transform: rotate(-52deg); }
+  100% { transform: rotate(0deg); }
+}
+.brv-attack-bat .brv-slash-bat {
+  animation: brv-slash-h 0.42s ease-out forwards;
+}
+@keyframes brv-slash-h {
+  0%   { opacity: 0;    transform: scaleX(0.2) translateX(30px); }
+  40%  { opacity: 0.85; transform: scaleX(1)   translateX(0);    }
+  100% { opacity: 0;    transform: scaleX(1.1) translateX(-10px); }
+}
+
+/* Удар 2 — сокрушительный удар сверху */
+.brv-attack-overhead .brv-arm {
+  animation: brv-swing-overhead 0.24s ease-in;
+}
+@keyframes brv-swing-overhead {
+  0%   { transform: rotate(120deg); }
+  45%  { transform: rotate(-16deg); }
+  100% { transform: rotate(0deg);   }
+}
+.brv-attack-overhead .brv-slash-overhead {
+  animation: brv-slash-v 0.24s ease-in forwards;
+}
+@keyframes brv-slash-v {
+  0%   { opacity: 0;    transform: scaleY(0.2) translateY(-25px); }
+  45%  { opacity: 0.95; transform: scaleY(1)   translateY(0);     }
+  100% { opacity: 0;    transform: scaleY(1.1) translateY(12px);  }
+}
+
+/* Удар 3 — «Вихрь»: чурбан прокручивается с битой */
+.brv-attack-whirl {
+  animation: brv-whirl 0.52s ease-in-out;
+}
+@keyframes brv-whirl {
+  0%   { transform: rotate(0deg)   scale(1);    }
+  50%  { transform: rotate(-360deg) scale(1.08); }
+  100% { transform: rotate(-360deg) scale(1);   }
+}
+
+/* ===== Крокосамолёт: атаки челюстью и крылом с бомбой ===== */
+/* Удар 1 — взмах крылом/бомбой вбок */
+.cp-attack-bat .cp-arm {
+  animation: cp-swing-bat 0.36s ease-out;
+}
+@keyframes cp-swing-bat {
+  0%   { transform: rotate(28deg); }
+  38%  { transform: rotate(-60deg); }
+  100% { transform: rotate(0deg); }
+}
+.cp-attack-bat .cp-slash-bat {
+  animation: cp-slash-h 0.36s ease-out forwards;
+}
+@keyframes cp-slash-h {
+  0%   { opacity: 0;    transform: scaleX(0.2) translateX(22px); }
+  38%  { opacity: 0.9;  transform: scaleX(1)   translateX(0);    }
+  100% { opacity: 0;    transform: scaleX(1.1) translateX(-10px); }
+}
+
+/* Удар 2 — пикирование: резкий бросок вниз */
+.cp-attack-overhead .cp-arm {
+  animation: cp-swing-overhead 0.22s ease-in;
+}
+@keyframes cp-swing-overhead {
+  0%   { transform: rotate(-100deg); }
+  45%  { transform: rotate(16deg);   }
+  100% { transform: rotate(0deg);    }
+}
+.cp-attack-overhead .cp-slash-overhead {
+  animation: cp-slash-v 0.22s ease-in forwards;
+}
+@keyframes cp-slash-v {
+  0%   { opacity: 0;    transform: scaleY(0.2) translateY(-30px); }
+  45%  { opacity: 0.95; transform: scaleY(1)   translateY(0);     }
+  100% { opacity: 0;    transform: scaleY(1.1) translateY(14px);  }
+}
+
+/* Удар 3 — «Вихрь»: пропеллер раскручивается и крокодил делает бочку */
+.cp-attack-whirl {
+  animation: cp-whirl-body 0.52s ease-in-out;
+}
+@keyframes cp-whirl-body {
+  0%   { transform: translateY(0) rotate(0deg) scaleX(1); }
+  30%  { transform: translateY(-20px) rotate(-18deg) scaleX(1.06); }
+  60%  { transform: translateY(-12px) rotate(12deg) scaleX(1.04); }
+  100% { transform: translateY(0) rotate(0deg) scaleX(1); }
+}
+/* Пропеллер всегда крутится, во время вихря — быстрее */
+.cp-attack-whirl .cp-propeller {
+  animation: cp-prop-fast 0.08s linear infinite;
+}
+.cp-propeller {
+  animation: cp-prop-idle 0.6s linear infinite;
+}
+@keyframes cp-prop-idle {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes cp-prop-fast {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ===== Голубь-Чемпион: удары золотым кубком ===== */
+/* Удар 1 — замах кубком вбок */
+.pg-attack-bat .pg-arm {
+  animation: pg-swing-bat 0.38s ease-out;
+}
+@keyframes pg-swing-bat {
+  0%   { transform: rotate(32deg); }
+  38%  { transform: rotate(-55deg); }
+  100% { transform: rotate(0deg); }
+}
+.pg-attack-bat .pg-slash-bat {
+  animation: pg-slash-h 0.38s ease-out forwards;
+}
+@keyframes pg-slash-h {
+  0%   { opacity: 0;    transform: scaleX(0.2) translateX(18px); }
+  38%  { opacity: 1;    transform: scaleX(1)   translateX(0);    }
+  100% { opacity: 0;    transform: scaleX(1.1) translateX(-10px); }
+}
+
+/* Удар 2 — удар кубком сверху вниз */
+.pg-attack-overhead .pg-arm {
+  animation: pg-swing-overhead 0.22s ease-in;
+}
+@keyframes pg-swing-overhead {
+  0%   { transform: rotate(-115deg); }
+  45%  { transform: rotate(20deg);   }
+  100% { transform: rotate(0deg);    }
+}
+.pg-attack-overhead .pg-slash-overhead {
+  animation: pg-slash-v 0.22s ease-in forwards;
+}
+@keyframes pg-slash-v {
+  0%   { opacity: 0;    transform: scaleY(0.2) translateY(-25px); }
+  45%  { opacity: 0.95; transform: scaleY(1)   translateY(0);     }
+  100% { opacity: 0;    transform: scaleY(1.1) translateY(14px);  }
+}
+
+/* Удар 3 — «Вихрь»: голубь резко хлопает крыльями и прыгает */
+.pg-attack-whirl {
+  animation: pg-whirl 0.52s ease-in-out;
+}
+@keyframes pg-whirl {
+  0%   { transform: translateY(0) scale(1) rotate(0deg); }
+  35%  { transform: translateY(-18px) scale(1.1) rotate(-12deg); }
+  65%  { transform: translateY(-10px) scale(1.06) rotate(8deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+/* ===== Кролик-Лев: удары когтистыми лапами ===== */
+/* Удар 1 — взмах лапой вбок */
+.bn-attack-bat .bn-arm {
+  animation: bn-swipe-bat 0.4s ease-out;
+}
+@keyframes bn-swipe-bat {
+  0%   { transform: rotate(46deg); }
+  40%  { transform: rotate(-40deg); }
+  100% { transform: rotate(0deg); }
+}
+.bn-attack-bat .bn-slash-bat {
+  animation: bn-slash-h 0.4s ease-out forwards;
+}
+@keyframes bn-slash-h {
+  0%   { opacity: 0;    transform: scaleX(0.3) translateX(20px); }
+  40%  { opacity: 0.95; transform: scaleX(1)   translateX(0);    }
+  100% { opacity: 0;    transform: scaleX(1.1) translateX(-8px); }
+}
+
+/* Удар 2 — удар лапой сверху */
+.bn-attack-overhead .bn-arm {
+  animation: bn-swipe-overhead 0.24s ease-in;
+}
+@keyframes bn-swipe-overhead {
+  0%   { transform: rotate(-110deg); }
+  45%  { transform: rotate(18deg);   }
+  100% { transform: rotate(0deg);    }
+}
+.bn-attack-overhead .bn-slash-overhead {
+  animation: bn-slash-v 0.24s ease-in forwards;
+}
+@keyframes bn-slash-v {
+  0%   { opacity: 0;    transform: scaleY(0.2) translateY(-25px); }
+  45%  { opacity: 0.95; transform: scaleY(1)   translateY(0);     }
+  100% { opacity: 0;    transform: scaleY(1.1) translateY(12px);  }
+}
+
+/* Удар 3 — «Вихрь»: стремительный прыжок-кувырок */
+.bn-attack-whirl {
+  animation: bn-whirl 0.5s ease-in-out;
+}
+@keyframes bn-whirl {
+  0%   { transform: translateY(0) rotate(0deg) scale(1); }
+  40%  { transform: translateY(-22px) rotate(-260deg) scale(1.05); }
+  100% { transform: translateY(0) rotate(-360deg) scale(1); }
+}
+
+/* Атака врага — рывок вперёд */
+.en-attack {
+  animation: en-lunge 0.25s ease-out;
+}
+@keyframes en-lunge {
+  0% { transform: translateX(0) scaleX(-1); }
+  40% { transform: translateX(-14px) scaleX(-1); }
+  100% { transform: translateX(0) scaleX(-1); }
+}
+
+/* Замах врага вантузом — рука резко идёт сверху вниз при атаке */
+.en-weapon-attack .en-weapon {
+  animation: en-weapon-swing 0.28s ease-in;
+}
+@keyframes en-weapon-swing {
+  0%   { transform: rotate(-58deg); }
+  45%  { transform: rotate(22deg);  }
+  100% { transform: rotate(0deg);   }
+}
+
+/* Летающий враг — покачивание */
+.en-fly {
+  animation: en-float 1.6s ease-in-out infinite;
+}
+@keyframes en-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.en-wing {
+  animation: en-wing 0.2s ease-in-out infinite alternate;
+}
+@keyframes en-wing {
+  from { transform: scaleY(0.6); }
+  to { transform: scaleY(1.2); }
+}
+
+/* Всплывающий урон */
+.dmg-float {
+  animation: dmg-float 0.8s ease-out forwards;
+}
+@keyframes dmg-float {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { transform: translateY(-10px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-50px) scale(1); opacity: 0; }
+}
